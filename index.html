@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divina Tentación - Pastelería Artesanal</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <header>
+        <div class="nav-container">
+            <a href="#inicio" class="logo">🍰 Divina Tentación</a>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#resenas">Reseñas</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            
+            <!-- Controles Superiores: Modo Nocturno y Carrito -->
+            <div class="nav-controls">
+                <button id="theme-toggle" class="theme-btn" title="Cambiar tema">
+                    <i class="fa-solid fa-sun"></i> Modo Claro
+                </button>
+                <button id="cart-toggle" class="cart-btn" aria-label="Abrir carrito">
+                    <i class="fa-solid fa-cart-shopping"></i> <span id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notificación Temporal (Toast) -->
+    <div id="toast-notification" class="toast">Producto agregado al carrito</div>
+
+    <!-- Panel Desplegable del Carrito de Compras -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+    <aside id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>Tu Carrito</h3>
+            <button id="close-cart" class="close-cart-btn">&times;</button>
+        </div>
+
+        <div id="cart-items-container" class="cart-items">
+            <p class="empty-cart-msg">Carrito vacio</p>
+        </div>
+
+        <div id="cart-footer" class="cart-footer hidden">
+            <div class="cart-total-row">
+                <span>Total:</span>
+                <span id="cart-total">$0</span>
+            </div>
+            <button id="checkout-btn" class="btn-checkout">Finalizar Compra</button>
+        </div>
+
+        <!-- Mensaje de Compra Exitosa -->
+        <div id="order-success-msg" class="order-success hidden"></div>
+    </aside>
+
+    <!-- Sección Inicio con Video -->
+    <main class="main-section" id="inicio">
+        <div class="video-container">
+            <video autoplay muted loop playsinline class="bg-video">
+                <source src="./assets/videos/pasteleria_video.mp4" type="video/mp4">
+                Tu navegador no soporta videos en HTML5.
+            </video>
+        </div>
+        <div class="content-overlay">
+            <h1>Divina Tentación</h1>
+            <p>El arte de endulzar tu vida con sabor artesanal en cada detalle.</p>
+            <a href="#productos" class="btn">Ver Productos</a>
+        </div>
+    </main>
+
+    <!-- Sección Productos -->
+    <section id="productos">
+        <h2>Nuestras Especialidades</h2>
+
+        <!-- Botones de Filtrado -->
+        <div class="filter-buttons">
+            <button type="button" class="filter-btn active" data-category="todos">Todos los productos</button>
+            <button type="button" class="filter-btn" data-category="budines">Budines</button>
+            <button type="button" class="filter-btn" data-category="tartas">Tartas</button>
+            <button type="button" class="filter-btn" data-category="tortas">Tortas</button>
+        </div>
+
+        <div class="products-grid">
+            
+            <div class="product-card" data-category="tortas" data-id="1" data-name="Torta Marquise de Frutos Rojos" data-price="64000" data-img="./assets/images/Marquise_frutos_rojos.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Marquise_frutos_rojos.jpg" alt="Marquise de Frutos Rojos">
+                </div>
+                <div class="product-info">
+                    <h3>Marquise de Frutos Rojos</h3>
+                    <p>Combina biscochuelo y crema de chocolate con la frescura de los frutos rojos y la ligereza de la crema Chantilly.</p>
+                    <span class="product-price">$64.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tortas" data-id="2" data-name="Rogel" data-price="43000" data-img="./assets/images/Rogel.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Rogel.jpg" alt="Rogel">
+                </div>
+                <div class="product-info">
+                    <h3>Rogel</h3>
+                    <p>Finas capas de masa crocante con un generoso relleno de dulce de leche y una suave cubierta de merengue italiano.</p>
+                    <span class="product-price">$43.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>           
+            
+            <div class="product-card" data-category="tartas" data-id="3" data-name="Lemon Pie" data-price="24000" data-img="./assets/images/Lemon_pie.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Lemon_pie.jpg" alt="Lemon Pie">
+                </div>
+                <div class="product-info">
+                    <h3>Lemon Pie</h3>
+                    <p>Base de masa quebrada rellena con crema de limón, cubierta con merengue italiano.</p>
+                    <span class="product-price">$24.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+          
+            <div class="product-card" data-category="budines" data-id="4" data-name="Budín de limón y amapolas" data-price="21000" data-img="./assets/images/budin_limon_y_amapolas_30.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/budin_limon_y_amapolas_30.jpg" alt="Budin de limon y amapolas">
+                </div>
+                <div class="product-info">
+                    <h3>Budín de limón y amapolas</h3>
+                    <p>Budín que combina el toque cítrico del limón con el crocante de las semillas de amapola.</p>
+                    <span class="product-price">$21.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tortas" data-id="5" data-name="Cheesecake de Frutos Rojos" data-price="48000" data-img="./assets/images/Cheesecake_de_Frutos_Rojos.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Cheesecake_de_Frutos_Rojos.jpg" alt="Cheesecake de Frutos Rojos">
+                </div>
+                <div class="product-info">
+                    <h3>Cheesecake de Frutos Rojos</h3>
+                    <p>Clásico pastel de queso con una suave cobertura de frutos del bosque.</p>
+                    <span class="product-price">$48.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tortas" data-id="6" data-name="Mouse de Maracuyá" data-price="37000" data-img="./assets/images/mousse_de_maracuya.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/mousse_de_maracuya.jpg" alt="Mouse de Maracuyá">
+                </div>
+                <div class="product-info">
+                    <h3>Mouse de Maracuyá</h3>
+                    <p>Base de pionono, mousse de queso y mousse de maracuyá con cubierta de pulpa.</p>
+                    <span class="product-price">$37.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tartas" data-id="7" data-name="Pastafrola de Membrillo" data-price="29800" data-img="./assets/images/pastafrola.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/pastafrola.jpg" alt="Pastafrola de Membrillo">
+                </div>
+                <div class="product-info">
+                    <h3>Pastafrola de Membrillo</h3>
+                    <p>Masa frola, rellena de dulce de membrillo.</p>
+                    <span class="product-price">$29.800</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tartas" data-id="8" data-name="Havanette" data-price="49990" data-img="./assets/images/Havanette.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Havanette.jpg" alt="Havanette">
+                </div>
+                <div class="product-info">
+                    <h3>Havanette</h3>
+                    <p>Sablee clásica rellena de dulce de leche y cubierta de ganache de chocolate semi amargo.</p>
+                    <span class="product-price">$49.990</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tartas" data-id="9" data-name="Key Lime Pie" data-price="47000" data-img="./assets/images/key_lime_pie.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/key_lime_pie.jpg" alt="Key Lime Pie">
+                </div>
+                <div class="product-info">
+                    <h3>Key Lime Pie</h3>
+                    <p>Base crocante de vainilla rellena de una crema alimonada con leche condensada y copos de crema chantilly + ralladura de lima.</p>
+                    <span class="product-price">$47.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tortas" data-id="10" data-name="Torta Oreo" data-price="51000" data-img="./assets/images/torta-chocoreo-choco-oreo.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/torta-chocoreo-choco-oreo.jpg" alt="Torta Oreo">
+                </div>
+                <div class="product-info">
+                    <h3>Torta Oreo</h3>
+                    <p>Capas de galletitas Oreo, crema suave y dulce de leche se combinan para crear una experiencia irresistible.</p>
+                    <span class="product-price">$51.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+          
+            <div class="product-card" data-category="budines" data-id="11" data-name="Budín Carrot" data-price="38000" data-img="./assets/images/budin_carrot.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/budin_carrot.jpg" alt="Budin carrot">
+                </div>
+                <div class="product-info">
+                    <h3>Budín Carrot</h3>
+                    <p>Masa húmeda de zanahoria y canela, con pasas de uva rubias y nueces.</p>
+                    <span class="product-price">$38.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tartas" data-id="12" data-name="Tarta de Coco con Dulce de Leche" data-price="27000" data-img="./assets/images/tarta de coco y dulce de leche.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/tarta de coco y dulce de leche.jpg" alt="Tarta de Coco y Dulce de Leche">
+                </div>
+                <div class="product-info">
+                    <h3>Tarta de Coco con Dulce de Leche</h3>
+                    <p>Base de masa quebrada rellena con dulce de leche y cubierta de coco crocante.</p>
+                    <span class="product-price">$27.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+          
+            <div class="product-card" data-category="budines" data-id="13" data-name="Budín de Peras" data-price="23000" data-img="./assets/images/Budin_de_peras.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Budin_de_peras.jpg" alt="Budin de Peras">
+                </div>
+                <div class="product-info">
+                    <h3>Budín de Peras</h3>
+                    <p>Budín frutado de peras y jenjibre.</p>
+                    <span class="product-price">$23.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tortas" data-id="14" data-name="Chocotorta" data-price="37000" data-img="./assets/images/chocotorta.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/chocotorta.jpg" alt="Chocotorta">
+                </div>
+                <div class="product-info">
+                    <h3>Chocotorta</h3>
+                    <p>Clásica torta de Chocolinas y crema de dulce de leche cubierta con rulos de chocolate.</p>
+                    <span class="product-price">$37.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tartas" data-id="15" data-name="Tarta de Ricota" data-price="30990" data-img="./assets/images/Tarta-de-ricota_small.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Tarta-de-ricota_small.jpg" alt="Tarta de Ricota">
+                </div>
+                <div class="product-info">
+                    <h3>Tarta de Ricota</h3>
+                    <p>Una masa crocante y tierna que recubre un relleno suave de ricota.</p>
+                    <span class="product-price">$30.990</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tortas" data-id="16" data-name="Torta Balcarce Clásica" data-price="40000" data-img="./assets/images/Torta_Balcarce.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Torta_Balcarce.jpg" alt="Torta Balcarce clásica">
+                </div>
+                <div class="product-info">
+                    <h3>Torta Balcarce Clásica</h3>
+                    <p>Bizcochuelo suave, dulce de leche, crema y merengue crocante.</p>
+                    <span class="product-price">$40.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tartas" data-id="17" data-name="Tarta Frutal" data-price="28000" data-img="./assets/images/Tarta_frutal.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Tarta_frutal.jpg" alt="Tarta Frutal">
+                </div>
+                <div class="product-info">
+                    <h3>Tarta Frutal</h3>
+                    <p>Base quebrada de tarta, crema pastelera y frutas de estación.</p>
+                    <span class="product-price">$28.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+          
+            <div class="product-card" data-category="budines" data-id="18" data-name="Budín Galés" data-price="25000" data-img="./assets/images/Budin_gales.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Budin_gales.jpg" alt="Budín Galés">
+                </div>
+                <div class="product-info">
+                    <h3>Budín Galés</h3>
+                    <p>Budín especiado y cargado de Pasas de uva, nueces, cáscara de naranja, ciruelas secas, canela y azúcar negra.</p>
+                    <span class="product-price">$25.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tortas" data-id="19" data-name="Selva Negra" data-price="52000" data-img="./assets/images/Selva_Negra.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Selva_Negra.jpg" alt="Selva Negra">
+                </div>
+                <div class="product-info">
+                    <h3>Selva Negra</h3>
+                    <p>Un bizcochuelo húmedo de chocolate relleno con crema chantilly y cerezas, cubierto con chocolate que le aporta una textura y sabor inconfundibles.</p>
+                    <span class="product-price">$52.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tartas" data-id="20" data-name="Tarta de Frutillas" data-price="25000" data-img="./assets/images/Tarta de frutillas.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Tarta de frutillas.jpg" alt="Tarta de Frutillas">
+                </div>
+                <div class="product-info">
+                    <h3>Tarta de Frutillas</h3>
+                    <p>Base de tarta, crema chantilly y frutillas frescas.</p>
+                    <span class="product-price">$25.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tortas" data-id="21" data-name="Torta Brownie" data-price="43000" data-img="./assets/images/torta_brownie.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/torta_brownie.jpg" alt="Torta Brownie">
+                </div>
+                <div class="product-info">
+                    <h3>Torta Brownie</h3>
+                    <p>Una base de brownie sin nuez, complementado con un exquisito dulce de leche y un suave merengue italiano.</p>
+                    <span class="product-price">$43.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+          
+            <div class="product-card" data-category="budines" data-id="22" data-name="Budín marmolado de coco y chocolate" data-price="21000" data-img="./assets/images/budin_limon_y_amapolas_30.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/budin_limon_y_amapolas_30.jpg" alt="Budín marmolado de Coco y Chocolate">
+                </div>
+                <div class="product-info">
+                    <h3>Budín marmolado de Coco y Chocolate</h3>
+                    <p>Budín humedo de vainilla combinado con chocolate y coco.</p>
+                    <span class="product-price">$21.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+            
+            <div class="product-card" data-category="tortas" data-id="23" data-name="Torta desubicada" data-price="43000" data-img="./assets/images/Torta_desubicada.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Torta_desubicada.jpg" alt="Torta Desubicada">
+                </div>
+                <div class="product-info">
+                    <h3>Torta Desubicada</h3>
+                    <p>Bizcochuelo húmedo relleno de crema de chocolate, con cobertura de buttercream y detalles en impresión comestible y fondant.</p>
+                    <span class="product-price">$43.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+          
+            <div class="product-card" data-category="budines" data-id="24" data-name="Budín de bananas y nueces" data-price="21000" data-img="./assets/images/Budin_de_bananas.jpg">
+                <div class="product-img">
+                    <img src="./assets/images/Budin_de_bananas.jpg" alt="Budín de Bananas y Nueces">
+                </div>
+                <div class="product-info">
+                    <h3>Budín de Bananas y Nueces</h3>
+                    <p>Elaborado con banana y nueces. Está cubierto de glasé y decorado con trocitos de nuez.</p>
+                    <span class="product-price">$21.000</span>
+                    <button type="button" class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Reseñas -->
+    <section id="resenas">
+        <h2>Lo que dicen nuestros clientes</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <p>"¡Las mejores tartas que he probado! La textura y el sabor son increíbles, súper recomendable."</p>
+                <div class="review-author">— Sofía Gómez</div>
+            </div>
+            <div class="review-card">
+                <p>"Pedí el cheesecake para un cumpleaños y todos quedaron encantados. Excelente atención."</p>
+                <div class="review-author">— Carlos Ruiz</div>
+            </div>
+            <div class="review-card">
+                <p>"Probé la marquise en un evento y tuve que pedir una para mi casa esa misma semana. La calidad se nota en cada bocado."</p>
+                <div class="review-author">— Gina Rossi</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto">
+        <h2>Dónde estamos</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3><i class="fa-solid fa-location-dot"></i> Nuestra Ubicación</h3>
+                <p><strong>Dirección:</strong> Avenida 53 Nº 320. La Plata. Provincia de Buenos Aires. Argentina</p>
+                <p><strong><i class="fa-solid fa-phone"></i> Teléfono:</strong> (0221) 427-2020</p>
+                <p><strong><i class="fa-solid fa-envelope"></i> Email:</strong> info@divinatentacion.com</p>
+
+                <!-- Mapa incrustado de Google Maps -->
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps?q=Avenida+53+320,+La+Plata,+Buenos+Aires,+Argentina&output=embed" 
+                        width="100%" 
+                        height="200" 
+                        style="border:0; border-radius: 8px;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <!-- Enlace externo a Google Maps -->
+                <a href="https://www.google.com/maps/search/?api=1&query=Avenida+53+320,+La+Plata,+Buenos+Aires,+Argentina" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="maps-link">
+                    Ver en Google Maps &#8599;
+                </a>
+            </div>
+            
+            <form class="formulario-contacto">
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+                </div>
+                
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer con Redes Sociales y Copyright -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+            <p>&copy; 2026 Divina Tentación - Pastelería Artesanal. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
